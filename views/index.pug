@@ -2,6 +2,17 @@ extends layout
 
 block content
   h1= title
+  if (!user)
+    a(href="/login") Login
+    br
+    a(href="/register") Register
+  else 
+    p You are currently logged in as #{user.username}
+    a(href="/logout") Logout
+    br
+    a(href="/seaCreature") Take me to the sea creatures
+    br
+
   p Welcome to the changed #{title} page
   button(type="button", class="btn btn-primary", onClick="reduce()") Sample Button
 
