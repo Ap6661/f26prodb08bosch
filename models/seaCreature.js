@@ -4,7 +4,10 @@ const mongoose = require("mongoose");
 const seaCreatureSchema = mongoose.Schema({
   name: String,
   genusName: String,
-  numberOfTeeth: Number,
+  numberOfTeeth: {
+    type: Number,
+    min: [0, 'Too few teeth']
+  },
   isVertebrate: Boolean,
 });
 

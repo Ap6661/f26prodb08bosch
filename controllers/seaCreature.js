@@ -90,7 +90,7 @@ exports.seaCreature_update_put = async function(req, res) {
 
     if (req.body.name) toUpdate.name = req.body.name;
     if (req.body.genusName) toUpdate.genusName = req.body.genusName;
-    if (req.body.numberOfTeeth) toUpdate.numberOfTeeth = req.body.numberOfTeeth;
+    if (req.body.numberOfTeeth || req.body.numberOfTeeth == 0) toUpdate.numberOfTeeth = req.body.numberOfTeeth;
     if (req.body.isVertebrate) toUpdate.isVertebrate = req.body.isVertebrate;
 
     let result = await toUpdate.save();
